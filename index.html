@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Standard Calculator</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+background:#f0f0f0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.calculator{
+width:320px;
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.title{
+font-size:18px;
+margin-bottom:10px;
+}
+
+#history{
+height:20px;
+text-align:right;
+color:gray;
+font-size:14px;
+}
+
+#display{
+width:100%;
+height:60px;
+font-size:28px;
+text-align:right;
+border:none;
+outline:none;
+margin-bottom:10px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px;
+}
+
+button{
+height:55px;
+font-size:18px;
+border:none;
+background:#f5f5f5;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#e5e5e5;
+}
+
+.equal{
+background:#0078d7;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+<div class="title">Standard</div>
+
+<div id="history"></div>
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button onclick="percent()">%</button>
+<button onclick="clearEntry()">CE</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="backspace()">⌫</button>
+
+<button onclick="inverse()">1/x</button>
+<button onclick="square()">x²</button>
+<button onclick="sqrt()">√x</button>
+<button onclick="press('/')">÷</button>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('*')">×</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('-')">−</button>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('+')">+</button>
+
+<button onclick="showDeveloper()">A</button>
+<button onclick="press('0')">0</button>
+<button onclick="showApp()">B</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+<script>
+
+let display=document.getElementById("display")
+let history=document.getElementById("history")
+
+function press(val){
+display.value+=val
+}
+
+function calculate(){
+try{
+
+history.innerText = display.value + " ="
+
+display.value = eval(display.value)
+
+}catch{
+display.value="Error"
+}
+}
+
+function clearDisplay(){
+display.value=""
+history.innerText=""
+}
+
+function clearEntry(){
+display.value=""
+}
+
+function backspace(){
+display.value=display.value.slice(0,-1)
+}
+
+function percent(){
+display.value=parseFloat(display.value)/100
+}
+
+function square(){
+display.value=display.value*display.value
+}
+
+function sqrt(){
+display.value=Math.sqrt(display.value)
+}
+
+function inverse(){
+display.value=1/display.value
+}
+
+function showDeveloper(){
+history.innerText=""
+display.value="Developer: Gilcris Chatto"
+}
+
+function showApp(){
+history.innerText=""
+display.value="Standard Calculator v1.0"
+}
+
+</script>
+
+</body>
+</html>
